@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CherryGlowSkin ✨ | Natural Beauty</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== CSS VARIABLES & RESET ===== */
+    :root {
+      --primary: #ff8fab;
+      --primary-dark: #fb6f92;
+      --bg-gradient: linear-gradient(135deg, #fff0f3 0%, #ffe5ec 100%);
+      --surface: rgba(255, 255, 255, 0.9);
+      --text-main: #2c2c2c;
+      --text-muted: #666;
+      --shadow: 0 8px 32px rgba(255, 143, 171, 0.15);
+      --radius: 16px;
+      --transition: all 0.3s ease;
+    }
+
+    body.dark {
+      --primary: #ffb3c6;
+      --primary-dark: #ff8fab;
+      --bg-gradient: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      --surface: rgba(40, 40, 40, 0.95);
+      --text-main: #f0f0f0;
+      --text-muted: #ccc;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: var(--transition);
+      line-height: 1.6;
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: var(--surface);
+      backdrop-filter: blur(10px); /* Glass effect */
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    /* Mobile menu handling */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none; /* In a real app, you'd add a hamburger menu here */
+      }
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .theme-toggle {
+      padding: 8px 16px;
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--primary);
+      font-weight: bold;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      text-align: center;
+      padding: 6rem 1rem 4rem;
+      animation: fadeIn 1s ease-in;
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      background: -webkit-linear-gradient(45deg, var(--primary-dark), #ffc2d1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .contact-badge {
+      display: inline-block;
+      background: var(--surface);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      box-shadow: var(--shadow);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 4rem 1rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    h2.section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+      font-size: 2rem;
+      position: relative;
+    }
+    
+    h2.section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== PRODUCTS GRID ===== */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 2rem;
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+      transition: var(--transition);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow);
+    }
+
+    .card .emoji {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ===== FORMS ===== */
+    form {
+      background: var(--surface);
+      padding: 3rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      max-width: 600px;
+      margin: auto;
+    }
+
+    form label {
+      display: block;
+      margin-top: 1.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    form input, form select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      background: rgba(255,255,255,0.8);
+      color: #333;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    form input:focus, form select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 143, 171, 0.2);
+    }
+
+    form button {
+      margin-top: 2rem;
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(255, 143, 171, 0.4);
+    }
+
+    form button:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 20px rgba(255, 143, 171, 0.6);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 3rem;
+      background: var(--surface);
+      margin-top: 4rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="#" class="logo">✨ CherryGlowSkin</a>
+    
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Products</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+  </nav>
+
+  <header id="home">
+    <h1>Cherry Glow Skin CGS</h1>
+    <p>Natural care for healthy, radiant skin 💖</p>
+    <div class="contact-badge">
+      📍 Kyaukse | 📞 09-780-777-815
+    </div>
+  </header>
+
+  <section id="services">
+    <h2 class="section-title">Our Collection 🧴</h2>
+    <div class="products">
+      <div class="card"><div class="emoji">🧼</div><h3>Gentle Cleanser</h3><p>Daily wash for sensitive skin</p></div>
+      <div class="card"><div class="emoji">💧</div><h3>Hydra Serum</h3><p>Deep hydration & glow</p></div>
+      <div class="card"><div class="emoji">🌿</div><h3>Calming Toner</h3><p>Soothing & refreshing mist</p></div>
+      <div class="card"><div class="emoji">☀️</div><h3>SPF 50+ Cream</h3><p>Ultimate sun protection</p></div>
+      <div class="card"><div class="emoji">💊</div><h3>Collagen Capsules</h3><p>Anti-aging supplement</p></div>
+      <div class="card"><div class="emoji">🌼</div><h3>Bright Eye Cream</h3><p>Prevents fine lines</p></div>
+      <div class="card"><div class="emoji">🌷</div><h3>Silk Body Lotion</h3><p>All-day moisture</p></div>
+      <div class="card"><div class="emoji">🌹</div><h3>Rose Essence</h3><p>Brightening & Repairing</p></div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <h2 class="section-title">Portfolio 🌸</h2>
+    <p style="text-align:center; max-width: 600px; margin: auto; color: var(--text-muted);">
+      We have helped thousands of customers achieve their skin goals. Our products are dermatologically tested and cruelty-free.
+      <br><br>
+      <em>(Customer Before/After photos would typically go here)</em>
+    </p>
+  </section>
+
+  <section id="blog">
+    <h2 class="section-title">Beauty Blog 📝</h2>
+    <div class="card" style="max-width: 800px; margin: auto;">
+      <h3>Latest Post: 5 Steps to Glass Skin</h3>
+      <p>Discover the secrets to achieving that perfect, dewy look...</p>
+      <br>
+      <a href="https://www.youtube.com/watch?v=nabwuTwtlnM"
+       target="_blank" style="color: var(--primary); font-weight:bold;">Read More / Watch Video &rarr;</a>
+    </div>
+  </section>
+
+  <section id="review">
+    <h2 class="section-title">Customer Reviews ⭐</h2>
+
+    <form onsubmit="event.preventDefault(); alert('Thank you for your review!');">
+      <label>How was your experience?</label>
+      <select>
+        <option>⭐⭐⭐⭐⭐ Excellent</option>
+        <option>⭐⭐⭐⭐ Good</option>
+        <option>⭐⭐⭐ Average</option>
+        <option>⭐⭐ Poor</option>
+        <option>⭐ Terrible</option>
+      </select>
+
+      <label>Your Name</label>
+      <input type="text" placeholder="Jane Doe" required>
+
+      <label>Phone Number</label>
+      <input type="tel" placeholder="09xxxxxxxxx" required>
+
+      <label>Email Address</label>
+      <input type="email" placeholder="jane@example.com" required>
+
+      <button type="submit">Submit Review</button>
+    </form>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Contact Us 📞</h2>
+    <div class="card" style="max-width: 500px; margin: auto;">
+      <h3>Visit Us</h3>
+      <p>Kyaukse, Myanmar</p>
+      <p><strong>Tel:</strong> 09-780-777-815</p>
+      <img src="C1.PNG" alt="Contact QR Code or Map" style="width: 100%; margin-top: 1rem; border-radius: 8px;">
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 CherryGlowSkin 🌸 | <a href="https://sithucenter.com" style="color: inherit;">Sithu Center</a></p>
+  </footer>
+
+  <script>
+    // Check for saved user preference, if any, on load of the website
+    const themeBtn = document.getElementById('themeBtn');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+      document.body.classList.add(currentTheme);
+      if (currentTheme === 'dark') {
+        themeBtn.textContent = '☀️ Light Mode';
+      }
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      
+      let theme = "light";
+      if (document.body.classList.contains("dark")) {
+        theme = "dark";
+        themeBtn.textContent = '☀️ Light Mode';
+      } else {
+        themeBtn.textContent = '🌙 Dark Mode';
+      }
+      
+      // Save preference to localStorage so it remembers when you refresh
+      localStorage.setItem("theme", theme);
+    }
+  </script>
+
+</body>
+</html>
